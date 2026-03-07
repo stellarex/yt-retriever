@@ -58,11 +58,14 @@ def format_markdown(video_id: str, url: str, language: str, entries) -> str:
         "",
     ]
 
+    segments = []
     for entry in entries:
-        text = entry.text.strip() if hasattr(entry, "text") else entry["text"].strip()
+        text = entry.text if hasattr(entry, "text") else entry["text"]
+        text = " ".join(text.split())
         if text:
-            lines.append(text)
+            segments.append(text)
 
+    lines.append(" ".join(segments))
     return "\n".join(lines) + "\n"
 
 
