@@ -86,6 +86,9 @@ def main():
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
 
+    output_path = Path(args.output) if args.output else Path(f"{video_id}.md")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
     print(f"Fetching transcript for video: {video_id}")
 
     try:
@@ -106,7 +109,6 @@ def main():
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
 
-    output_path = Path(args.output) if args.output else Path(f"{video_id}.md")
     content = format_markdown(video_id, args.url, language, entries)
     output_path.write_text(content, encoding="utf-8")
 
